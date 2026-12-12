@@ -11,9 +11,9 @@
 
 ## លេង
 
-**Android APK** — ទាញយកពី [Releases](../../releases) ឬពី `artifacts/CityDrive-KH.apk`។
+**Android APK** — ទាញយកពី [Releases](../../releases)។
 ត្រូវការ Android 7.0 ឡើងទៅ និងអនុញ្ញាត “Install unknown apps”។
-APK មាន asset ទាំងអស់ក្នុងខ្លួន (~107 MB) ដូច្នេះលេងបានដោយគ្មាន internet។
+APK មាន asset ទាំងអស់ក្នុងខ្លួន (~92 MB) ដូច្នេះលេងបានដោយគ្មាន internet។
 
 **Browser**
 ```sh
