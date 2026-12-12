@@ -18,14 +18,14 @@
 (function (global) {
   'use strict';
 
-  var COLORS = {
+  var PALETTE = {
     skin: 0x0, shirt: 0x0, pants: 0x0, shoe: 0x0, hair: 0x0
   };
-  COLORS.skin = 0xd8a07b;
-  COLORS.shirt = 0x2f6fb3;
-  COLORS.pants = 0x2c3542;
-  COLORS.shoe = 0x16181c;
-  COLORS.hair = 0x201a16;
+  PALETTE.skin = 0xd8a07b;
+  PALETTE.shirt = 0x2f6fb3;
+  PALETTE.pants = 0x2c3542;
+  PALETTE.shoe = 0x16181c;
+  PALETTE.hair = 0x201a16;
 
   /* name, parent, local x, y, z (bind pose, character faces +Z, 1.78 m tall) */
   var SKELETON = [
@@ -73,7 +73,8 @@
     return { bones: bones, byName: byName, heads: heads };
   }
 
-  function partsFor(THREE, heads) {
+  function partsFor(THREE, heads, palette) {
+    var COLORS = palette || PALETTE;
     var P = [];
     function add(geo, bone, parent, color, blend, weights) {
       P.push({
@@ -319,7 +320,11 @@
     var index = {};
     this.bones.forEach(function (b, i) { index[b.name] = i; });
 
-    var geo = buildGeometry(THREE, partsFor(THREE, built.heads), index, built.heads);
+    var palette = {};
+    for (var pk in PALETTE) palette[pk] = PALETTE[pk];
+    if (opts.colors) for (var ck in opts.colors) palette[ck] = opts.colors[ck];
+
+    var geo = buildGeometry(THREE, partsFor(THREE, built.heads, palette), index, built.heads);
     var mat = new THREE.MeshLambertMaterial({
       vertexColors: true, side: THREE.FrontSide
     });

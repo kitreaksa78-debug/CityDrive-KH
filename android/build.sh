@@ -19,7 +19,7 @@ done
 echo "[1/6] stage web assets"
 rm -rf build
 mkdir -p build/assets/www build/classes build/dex build/res
-cp "$ROOT/index.html" "$ROOT/character3d.js" build/assets/www/
+cp "$ROOT/index.html" "$ROOT/character3d.js" "$ROOT/engine.js" build/assets/www/
 cp -r "$ROOT/assets" "$ROOT/vendor" build/assets/www/
 du -sh build/assets/www
 
@@ -29,7 +29,7 @@ echo "[2/6] compile resources + link assets"
   --manifest AndroidManifest.xml \
   -A build/assets build/res.zip \
   --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0
+  --version-code 2 --version-name 2.0
 
 echo "[3/6] compile Java"
 find src -name '*.java' > build/sources.txt
@@ -46,12 +46,13 @@ echo "[5/6] align"
 "$BT/zipalign" -f 4 build/base.apk build/aligned.apk
 
 echo "[6/6] sign"
-if [ ! -f build/debug.keystore ]; then
-  keytool -genkeypair -keystore build/debug.keystore -storepass android -keypass android \
+# Keep the debug key outside build/ so later versions can install as updates.
+if [ ! -f debug.keystore ]; then
+  keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
     -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
     -keyalg RSA -keysize 2048 -validity 10000 > /dev/null 2>&1
 fi
-"$BT/apksigner" sign --ks build/debug.keystore --ks-pass pass:android --key-pass pass:android \
+"$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
   --out build/CityDrive-KH.apk build/aligned.apk
 "$BT/apksigner" verify --print-certs build/CityDrive-KH.apk | head -4
 ls -lh build/CityDrive-KH.apk
