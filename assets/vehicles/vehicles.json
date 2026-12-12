@@ -1,0 +1,114 @@
+{
+  "source": "https://mint.gg/free-cc0-3d-models",
+  "license": "CC0 1.0 Universal",
+  "models": [
+    {
+      "slug": "black-sedan-car",
+      "name": "Black Sedan",
+      "kind": "car",
+      "role": "player",
+      "length": 4.6,
+      "file": "vehicles/black-sedan-car.glb",
+      "bytes": 208504
+    },
+    {
+      "slug": "champagne-luxury-sedan",
+      "name": "Champagne Luxury Sedan",
+      "kind": "car",
+      "role": "traffic",
+      "length": 4.9,
+      "file": "vehicles/champagne-luxury-sedan.glb",
+      "bytes": 170956
+    },
+    {
+      "slug": "white-sports-car",
+      "name": "White Sports Car",
+      "kind": "car",
+      "role": "traffic",
+      "length": 4.5,
+      "file": "vehicles/white-sports-car.glb",
+      "bytes": 170924
+    },
+    {
+      "slug": "blue-sedan-car",
+      "name": "Blue Sedan",
+      "kind": "car",
+      "role": "traffic",
+      "length": 4.6,
+      "file": "vehicles/blue-sedan-car.glb",
+      "bytes": 173184
+    },
+    {
+      "slug": "brown-suv",
+      "name": "Brown SUV",
+      "kind": "car",
+      "role": "traffic",
+      "length": 4.7,
+      "file": "vehicles/brown-suv.glb",
+      "bytes": 187064
+    },
+    {
+      "slug": "black-city-taxi",
+      "name": "Black City Taxi",
+      "kind": "car",
+      "role": "traffic",
+      "length": 4.6,
+      "file": "vehicles/black-city-taxi.glb",
+      "bytes": 174472
+    },
+    {
+      "slug": "green-city-car",
+      "name": "Green City Car",
+      "kind": "car",
+      "role": "traffic",
+      "length": 3.8,
+      "file": "vehicles/green-city-car.glb",
+      "bytes": 138476
+    },
+    {
+      "slug": "motorcycle-rickshaw",
+      "name": "Motorcycle Rickshaw (Tuk-Tuk)",
+      "kind": "tuktuk",
+      "role": "traffic",
+      "length": 2.8,
+      "file": "vehicles/motorcycle-rickshaw.glb",
+      "bytes": 237472
+    },
+    {
+      "slug": "cargo-motor-tricycle",
+      "name": "Cargo Motor Tricycle",
+      "kind": "tuktuk",
+      "role": "parked",
+      "length": 3,
+      "file": "vehicles/cargo-motor-tricycle.glb",
+      "bytes": 240332
+    },
+    {
+      "slug": "modern-commuter-scooter",
+      "name": "Modern Commuter Scooter",
+      "kind": "moto",
+      "role": "parked",
+      "length": 1.9,
+      "file": "vehicles/modern-commuter-scooter.glb",
+      "bytes": 158144
+    },
+    {
+      "slug": "naked-street-motorcycle",
+      "name": "Naked Street Motorcycle",
+      "kind": "moto",
+      "role": "parked",
+      "length": 2.1,
+      "file": "vehicles/naked-street-motorcycle.glb",
+      "bytes": 237684
+    },
+    {
+      "slug": "motorcycle-taxi-with-rider",
+      "name": "Motorcycle Taxi with Rider",
+      "kind": "moto",
+      "role": "traffic",
+      "length": 2,
+      "file": "vehicles/motorcycle-taxi-with-rider.glb",
+      "bytes": 194600
+    }
+  ]
+}
