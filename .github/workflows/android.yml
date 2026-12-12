@@ -19,12 +19,17 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install Android 34 tools
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          echo "SDK=$SDK"
+          ls "$SDK/build-tools" || true
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then SM="$(dirname "$(command -v sdkmanager)")/sdkmanager"; fi
+          if [ ! -d "$SDK/build-tools/34.0.0" ] || [ ! -d "$SDK/platforms/android-34" ]; then
+            yes | "$SM" --licenses > /dev/null || true
+            "$SM" --install "platforms;android-34" "build-tools;34.0.0"
+          fi
 
       - name: Build APK
         run: bash android/build.sh
